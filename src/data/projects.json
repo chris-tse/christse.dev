@@ -6,7 +6,7 @@
 		"technologies": ["Rust", "TypeScript", "React", "Bun", "WebAuthn"]
 	},
 	{
-		"name": "FiguTrack (WIP)",
+		"name": "FiguTrack",
 		"description": "A browser-based figure collection planner for tracking orders, shipments, and upcoming payments across currencies. Data stays in your browser, with JSON backups and a separate demo mode.",
 		"href": "https://figutrack.com",
 		"technologies": ["React", "TypeScript", "Vite", "TanStack Router"]
