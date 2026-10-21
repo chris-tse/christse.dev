@@ -1,9 +1,15 @@
 [
 	{
+		"name": "sudo-request",
+		"description": "Approve privileged commands from AI coding agents with a passkey on your phone. A Rust executor verifies each approval before running the command, with a React dashboard for reviewing requests and results.",
+		"href": "https://github.com/chris-tse/sudo-request",
+		"technologies": ["Rust", "TypeScript", "React", "Bun", "WebAuthn"]
+	},
+	{
 		"name": "FiguTrack (WIP)",
-		"description": "FiguTrack is a work-in-progress app for managing anime figure pre-orders, with local-first storage via IndexedDB.",
+		"description": "A browser-based figure collection planner for tracking orders, shipments, and upcoming payments across currencies. Data stays in your browser, with JSON backups and a separate demo mode.",
 		"href": "https://figutrack.com",
-		"technologies": ["Next.js", "Tailwind CSS"]
+		"technologies": ["React", "TypeScript", "Vite", "TanStack Router"]
 	},
 	{
 		"name": "Typsica",
@@ -16,11 +22,5 @@
 		"description": "Slides for a tech talk presentation I did at Rent, going over some basics of Interaction to Next Paint and strategies on improving React performance with Transitions and thread yielding techniques.",
 		"href": "https://react-perf-slides.christse.io",
 		"technologies": ["React", "Performance"]
-	},
-	{
-		"name": "Ghost Markdown Exporter",
-		"description": "A CLI tool written in Go that exports Ghost blog posts to Markdown format using their Content API.",
-		"href": "https://www.npmjs.com/ghost-export-to-markdown/",
-		"technologies": ["Go", "CLI"]
 	}
 ]
