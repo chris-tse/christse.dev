@@ -14,17 +14,25 @@ export interface Props {
 
 const {
 	title,
-	description = 'Chris Tse is a frontend engineer, performance optimization specialist, and PC & mechanical keyboard enthusiast who likes to build stuff for the web.',
+	description = 'Chris Tse is a software engineer specializing in frontend architecture, web performance, experimentation, design systems, and developer enablement.',
 	canonical,
 	socialImage,
 } = Astro.props
 
 const resolvedCanonical =
 	canonical ||
-	(Astro.site && Astro.url ? `${Astro.site}${Astro.url.pathname}` : undefined)
-const siteName = 'Chris Tse - Frontend Engineer'
-const fullTitle = `${title} | ${siteName}`
-const resolvedImage = socialImage || '/og-image.png'
+	(Astro.site && Astro.url
+		? new URL(Astro.url.pathname, Astro.site).toString()
+		: undefined)
+const siteName = 'Chris Tse - Software Engineer'
+const fullTitle = title === siteName ? siteName : `${title} | ${siteName}`
+const rawImage = socialImage || '/og-image.png'
+const resolvedImage =
+	rawImage.startsWith('http://') || rawImage.startsWith('https://')
+		? rawImage
+		: Astro.site
+			? new URL(rawImage, Astro.site).toString()
+			: rawImage
 ---
 
 <!doctype html>
@@ -83,6 +91,9 @@ const resolvedImage = socialImage || '/og-image.png'
 			)
 		}
 		<meta property="og:image" content={resolvedImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={fullTitle} />
 		<meta property="og:site_name" content={siteName} />
 
 		<!-- Twitter Card -->
@@ -90,6 +101,7 @@ const resolvedImage = socialImage || '/og-image.png'
 		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={resolvedImage} />
+		<meta name="twitter:image:alt" content={fullTitle} />
 		<meta name="twitter:creator" content="@ChrisMTse" />
 
 		<!-- JetBrains Mono -->

@@ -19,6 +19,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props
 const { Content } = await render(entry)
+const slug = getSlug(entry.id)
+const socialImage = entry.data.coverImage ?? `/og/blog/${slug}.png`
 ---
 
 <TerminalBlogPostLayout
@@ -26,7 +28,7 @@ const { Content } = await render(entry)
 	pubDate={entry.data.publishedAt.toDateString() ?? null}
 	heroImage={entry.data.coverImage ?? null}
 	description={entry.data.description ?? null}
-	socialImage={entry.data.coverImage ?? null}
+	socialImage={socialImage}
 >
 	<Content />
 </TerminalBlogPostLayout>

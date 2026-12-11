@@ -1,31 +1,42 @@
 [
 	{
-		"employer": "Redfin",
+		"employer": "Redfin (Rocket Companies)",
 		"title": "Software Engineer II",
-		"dateRange": "2021 - Present",
+		"dateRange": "Apr 2025 - Present",
 		"description": [
-			"Led redesign of the listing page media browser, implementing modern React patterns and a new image zoom experience that increased tour scheduling engagement by 12%",
-			"Diagnosed and improved LCP performance on Redfin's homepage, identifying ad campaign traffic from anonymous webviews as a key measurement confounder",
-			"Unified multiple brand applications by migrating legacy SSR React app to Next.js, cutting feature release time by 50%",
-			"Onboarded new engineers, overhauled team onboarding documentation, and participated in engineering interview loops"
+			"Diagnosed poor mobile performance for visitors arriving from ads and launched an A/B-tested lightweight homepage with campaign detection and experiment routing, nearly halving application load time in Datadog",
+			"Owned a React/TypeScript redesign of Redfin's property-media experience spanning photos, maps, floor plans, video, 3D tours, and street view, optimized for INP and backed by regression coverage",
+			"Cut interaction latency by up to 67% across mobile and desktop listing and search pages by deferring non-urgent analytics calls and third-party click listeners until after the next paint",
+			"Built design-to-code AI workflows publishing references for 3,000+ design tokens and 66 UI components, and led a multi-agent TypeScript conversion campaign (~145 files, 44 merged PRs, zero regressions) with a layered AI review pipeline"
 		]
 	},
 	{
-		"employer": "Oracle Netsuite",
+		"employer": "Rent. at Redfin",
+		"title": "Software Engineer II",
+		"dateRange": "Apr 2021 - Apr 2025",
+		"description": [
+			"Integrated ML-powered search and sorting into the rental-search frontend, increasing lead conversion by 10%",
+			"Reduced Interaction to Next Paint (INP) by ~80% through performance audits and React scheduling improvements, sharing the resulting practices with 20+ engineers and technical leaders",
+			"Unified a fragmented multi-brand frontend by migrating a legacy SSR React platform to Next.js and the company design system, reducing feature-delivery time by 50%",
+			"Stabilized a GraphQL gateway experiencing Kubernetes pod crashes by isolating and resolving memory leaks and performance defects"
+		]
+	},
+	{
+		"employer": "Oracle NetSuite",
 		"title": "Software Engineer",
-		"dateRange": "2019 - 2021",
+		"dateRange": "Mar 2019 - Apr 2021",
 		"description": [
-			"Led adoption of React Hooks across engineering team, enhancing code maintainability and reusability",
-			"Achieved 90%+ test coverage through comprehensive Jest and React Testing Library implementation"
+			"Reduced production defects by establishing Jest, Sinon, and Enzyme testing practices that maintained 90%+ coverage across new and existing features",
+			"Led adoption of React Hooks across the team by proposing a Hooks standard and making functional components the default for new work"
 		]
 	},
 	{
-		"employer": "Tom Love Innovation Hub",
-		"title": "Lead Developer",
-		"dateRange": "2018 - 2018",
+		"employer": "OK Catalyst at Tom Love Innovation Hub",
+		"title": "Lead Developer / Technical Consultant",
+		"dateRange": "2018",
 		"description": [
-			"Developed centralized platform managing 3000+ SBIR government contracts with custom matching algorithm",
-			"Consulted students and faculty on prospective small business ideas on tech viability and scope of work"
+			"Developed a centralized platform managing 3,000+ SBIR government contracts with a custom matching algorithm",
+			"Consulted students and faculty on prospective small business ideas, technical viability, and scope of work"
 		]
 	},
 	{
@@ -33,8 +44,8 @@
 		"title": "Website Developer",
 		"dateRange": "2015 - 2016",
 		"description": [
-			"Designed and created a website for an international conference on teaching ESL to provide information",
-			"Set up basic form handling on basic PHP server to handle form registrations"
+			"Designed and created a website for an international conference on teaching ESL",
+			"Set up form handling on a PHP server to process conference registrations"
 		]
 	},
 	{
@@ -42,8 +53,8 @@
 		"title": "Web Developer Intern",
 		"dateRange": "2014 - 2015",
 		"description": [
-			"Designed and implemented 10 mobile-friendly responsive web page templates using HTML5, CSS3, and Bootstrap 3 to be upgraded from legacy Flash-based layouts",
-			"Created a live template editor for use by sales representatives to demo the product and increase conversion"
+			"Designed and implemented 10 mobile-friendly responsive web page templates using HTML5, CSS3, and Bootstrap 3 to replace legacy Flash-based layouts",
+			"Created a live template editor for sales representatives to demo the product and increase conversion"
 		]
 	}
 ]
