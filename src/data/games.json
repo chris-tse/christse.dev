@@ -33,6 +33,7 @@
 		"description": "A browser-based tactical stealth action game currently in development.",
 		"status": "in-progress",
 		"statusLabel": "In Progress",
+		"href": "https://shinonome.christse.dev",
 		"technologies": ["Browser", "Tactical Stealth Action"]
 	}
 ]
