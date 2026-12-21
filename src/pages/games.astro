@@ -1,0 +1,242 @@
+---
+import TerminalLayout from '../layouts/TerminalLayout.astro'
+import CrtOverlay from '../components/terminal/CrtOverlay.astro'
+import TerminalWindow from '../components/terminal/TerminalWindow.astro'
+import TerminalNav from '../components/terminal/TerminalNav.astro'
+import TerminalFooter from '../components/terminal/TerminalFooter.astro'
+import { navHrefs } from '../config/nav'
+import gamesData from '../data/games.json'
+import type { Game } from '../types'
+
+const games = gamesData as Game[]
+const indexedGames = games.map((game, index) => ({
+	...game,
+	indexLabel: `[${index}]`,
+	statusClass: `status-${game.status}`,
+}))
+const liveCount = games.filter((game) => game.href !== undefined).length
+---
+
+<TerminalLayout
+	title="Games"
+	description="Browser games and playable prototypes by Chris Tse"
+>
+	<CrtOverlay />
+
+	<TerminalWindow title="christse@portfolio ~/games">
+		<TerminalNav slot="nav" hrefs={navHrefs} />
+
+		<div id="main-content">
+			<section class="block" aria-label="Browser games">
+				<p class="cmd-line">
+					<span class="prompt" aria-hidden="true">$</span> ls -la ~/games
+				</p>
+
+				<p class="games-intro">
+					Browser games and playable experiments ({liveCount} live, {
+						games.length
+					} total).
+				</p>
+
+				<div class="output game-list">
+					{
+						indexedGames.map((game) =>
+							game.href ? (
+								<a
+									href={game.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="game-entry is-playable"
+								>
+									<div class="game-header">
+										<span class="game-idx" aria-hidden="true">
+											{game.indexLabel}
+										</span>
+										<span class="game-name">{game.name}</span>
+										<span class:list={['status-badge', game.statusClass]}>
+											{game.statusLabel}
+										</span>
+										<span class="game-link">PLAY</span>
+									</div>
+									<p class="game-desc">{game.description}</p>
+									<div class="game-tech">
+										{game.technologies.map((tech) => (
+											<span class="tech-tag">{tech}</span>
+										))}
+									</div>
+								</a>
+							) : (
+								<div class="game-entry is-upcoming">
+									<div class="game-header">
+										<span class="game-idx" aria-hidden="true">
+											{game.indexLabel}
+										</span>
+										<span class="game-name">{game.name}</span>
+										<span class:list={['status-badge', game.statusClass]}>
+											{game.statusLabel}
+										</span>
+									</div>
+									<p class="game-desc">{game.description}</p>
+									<div class="game-tech">
+										{game.technologies.map((tech) => (
+											<span class="tech-tag">{tech}</span>
+										))}
+									</div>
+								</div>
+							),
+						)
+					}
+				</div>
+			</section>
+		</div>
+
+		<TerminalFooter slot="footer" />
+	</TerminalWindow>
+</TerminalLayout>
+
+<style>
+	.games-intro {
+		margin: 0.35rem 0 1rem;
+		font-size: 0.84rem;
+		color: var(--term-text-muted);
+	}
+
+	.game-list {
+		display: grid;
+		gap: 0.65rem;
+		font-size: 0.88rem;
+	}
+
+	.game-entry {
+		display: block;
+		text-decoration: none;
+		color: inherit;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--term-border);
+		border-radius: 4px;
+		background: var(--term-bg-deepest);
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.game-entry.is-playable:hover {
+		border-color: var(--term-green);
+		background: var(--term-bg-hover);
+		box-shadow: 0 0 20px rgb(var(--term-green-rgb) / 0.06);
+	}
+
+	.game-entry.is-playable:focus-visible {
+		border-color: var(--term-green);
+		background: var(--term-bg-hover);
+		box-shadow: 0 0 20px rgb(var(--term-green-rgb) / 0.06);
+		outline: 1px solid var(--term-green);
+		outline-offset: 1px;
+	}
+
+	.game-entry.is-upcoming {
+		border-style: dashed;
+		opacity: 0.88;
+	}
+
+	.game-header {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		flex-wrap: wrap;
+	}
+
+	.game-idx {
+		color: var(--term-text-muted);
+		font-size: 0.78rem;
+	}
+
+	.game-name {
+		color: var(--term-text-bright);
+		font-weight: 700;
+		font-size: 0.95rem;
+	}
+
+	.status-badge {
+		padding: 0.1rem 0.45rem;
+		border-radius: 3px;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		border: 1px solid var(--term-border);
+		background: var(--term-bg-badge-dark);
+	}
+
+	.status-badge.status-playable {
+		color: var(--term-green);
+		border-color: rgb(var(--term-green-rgb) / 0.35);
+	}
+
+	.status-badge.status-prototype {
+		color: var(--term-blue);
+		border-color: var(--term-blue-border);
+	}
+
+	.status-badge.status-in-progress {
+		color: var(--term-yellow);
+		border-color: var(--term-border-subtle);
+	}
+
+	.game-link {
+		margin-left: auto;
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--term-green);
+		opacity: 0;
+		transition: opacity 0.2s ease;
+	}
+
+	.game-entry.is-playable:hover .game-link,
+	.game-entry.is-playable:focus-within .game-link {
+		opacity: 1;
+	}
+
+	.game-desc {
+		margin: 0.45rem 0 0.65rem;
+		font-size: 0.82rem;
+		color: var(--term-text-desc);
+		max-width: 64ch;
+	}
+
+	.game-tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.tech-tag {
+		padding: 0.15rem 0.5rem;
+		border: 1px solid var(--term-border);
+		border-radius: 3px;
+		font-size: 0.72rem;
+		color: var(--term-blue);
+		background: var(--term-bg-body);
+	}
+
+	@media (max-width: 700px) {
+		.game-entry {
+			padding: 0.7rem 0.8rem;
+		}
+
+		.game-link {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.game-entry,
+		.game-link {
+			transition: none;
+			opacity: 1;
+		}
+	}
+</style>

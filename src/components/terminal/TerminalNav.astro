@@ -4,17 +4,20 @@ import { Sun, Moon } from 'lucide-astro'
 interface Props {
 	hrefs?: {
 		home?: string
+		games?: string
 		uses?: string
 		blog?: string
 	}
 }
 
-const { hrefs: { home = '/', uses = '/uses', blog = '/blog' } = {} } =
-	Astro.props
+const {
+	hrefs: { home = '/', games = '/games', uses = '/uses', blog = '/blog' } = {},
+} = Astro.props
 
 const currentPath = Astro.url.pathname
 const isBlogRoute = currentPath.startsWith('/blog')
 const isUsesRoute = currentPath.startsWith('/uses')
+const isGamesRoute = currentPath.startsWith('/games')
 const navMenuId = `nav-links-${currentPath.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}`
 ---
 
@@ -41,8 +44,14 @@ const navMenuId = `nav-links-${currentPath.replace(/[^a-z0-9]+/gi, '-').replace(
 	<div class="nav-links" id={navMenuId} data-nav-links>
 		<a
 			href={home}
-			class:list={['nav-link', { active: !isBlogRoute && !isUsesRoute }]}
+			class:list={[
+				'nav-link',
+				{ active: !isBlogRoute && !isUsesRoute && !isGamesRoute },
+			]}
 			>[index]</a
+		>
+		<a href={games} class:list={['nav-link', { active: isGamesRoute }]}
+			>[games]</a
 		>
 		<a href={uses} class:list={['nav-link', { active: isUsesRoute }]}>[uses]</a>
 		<a href={blog} class:list={['nav-link', { active: isBlogRoute }]}>[blog]</a>

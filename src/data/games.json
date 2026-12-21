@@ -1,0 +1,38 @@
+[
+	{
+		"name": "Tenpai",
+		"description": "Riichi mahjong in the browser. Share a room link to play with friends or bots, with full hand scoring and live table play.",
+		"status": "playable",
+		"statusLabel": "Playable",
+		"href": "https://tenpai.christse.dev",
+		"technologies": [
+			"Effect",
+			"Effect UI",
+			"Cloudflare Durable Objects",
+			"TypeScript"
+		]
+	},
+	{
+		"name": "Fiber Factory",
+		"description": "An Elevator Saga-inspired programming game about writing Effect TS code to orchestrate work through a visual factory under concurrency and failure constraints.",
+		"status": "prototype",
+		"statusLabel": "Prototype",
+		"href": "https://fiber-factory.christse.dev",
+		"technologies": ["Effect", "Effect UI", "TypeScript"]
+	},
+	{
+		"name": "Typsica",
+		"description": "A browser recreation and homage to Glyphica — a typing survival roguelite made for the web.",
+		"status": "playable",
+		"statusLabel": "Playable",
+		"href": "https://typsica.christse.dev",
+		"technologies": ["Phaser", "React", "TypeScript"]
+	},
+	{
+		"name": "Shinonome",
+		"description": "A browser-based tactical stealth action game currently in development.",
+		"status": "in-progress",
+		"statusLabel": "In Progress",
+		"technologies": ["Browser", "Tactical Stealth Action"]
+	}
+]
