@@ -4,9 +4,13 @@
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
+		"dev:worker": "alchemy dev",
 		"start": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
+		"plan": "alchemy plan",
+		"deploy": "alchemy deploy",
+		"typecheck": "astro check && tsc -p tsconfig.worker.json --noEmit",
 		"astro": "astro",
 		"fmt": "oxfmt .",
 		"format:check": "oxfmt . --check",
@@ -24,8 +28,17 @@
 		"vite": "^8.0.16"
 	},
 	"devDependencies": {
+		"@alchemy.run/cloudflare": "2.0.0-beta.88",
+		"@cloudflare/workers-types": "^5.20261123.1",
+		"@effect/platform-bun": "~4.2.0",
+		"@effect/platform-node": "~4.2.0",
+		"alchemy": "2.0.0-beta.88",
 		"dotenv": "^17.4.2",
+		"effect": "~4.2.0",
 		"oxfmt": "^0.55.0",
 		"typescript": "^6.0.3"
+	},
+	"patchedDependencies": {
+		"@alchemy.run/cloudflare@2.0.0-beta.88": "patches/@alchemy.run%2Fcloudflare@2.0.0-beta.88.patch"
 	}
 }

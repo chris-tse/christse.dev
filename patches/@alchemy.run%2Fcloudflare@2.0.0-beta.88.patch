@@ -1,0 +1,128 @@
+diff --git a/lib/Queues/Consumer.js b/lib/Queues/Consumer.js
+index 742c953a5223128c3c3a803672a3ebe5bdff3073..6e9090c532a913154767832f58682fa866f8f35a 100644
+--- a/lib/Queues/Consumer.js
++++ b/lib/Queues/Consumer.js
+@@ -298,15 +298,15 @@ export const ConsumerProviderLive = () => Provider.succeed(Consumer, {
+             if (observedTags !== undefined) {
+                 const stack = yield* Stack;
+                 const desiredTags = news.scriptName ? yield* scriptTags(news.scriptName) : undefined;
+-                const observedId = Array.from(observedTags).find((t) => t.startsWith("alchemy:id:"));
++                const observedId = Array.from(observedTags).find((t) => t.startsWith("alchemy-id-"));
+                 staleGeneration =
+                     observedId !== undefined &&
+-                        observedTags.has(`alchemy:stack:${stack.name}`) &&
+-                        observedTags.has(`alchemy:stage:${stack.stage}`) &&
++                        observedTags.has(`alchemy-stack-${stack.name}`) &&
++                        observedTags.has(`alchemy-stage-${stack.stage}`) &&
+                         desiredTags !== undefined &&
+                         desiredTags.has(observedId) &&
+-                        desiredTags.has(`alchemy:stack:${stack.name}`) &&
+-                        desiredTags.has(`alchemy:stage:${stack.stage}`);
++                        desiredTags.has(`alchemy-stack-${stack.name}`) &&
++                        desiredTags.has(`alchemy-stage-${stack.stage}`);
+             }
+             if (!staleGeneration) {
+                 return yield* Effect.die(`Cloudflare queue "${queueId}" already has a worker ` +
+diff --git a/lib/Queues/Queue.js b/lib/Queues/Queue.js
+index 387dffe190078e8e675bc1f7cecbe38200e73cfe..dcfb2ca62715ce052b1b0d8d7e7b988e440ff3ca 100644
+--- a/lib/Queues/Queue.js
++++ b/lib/Queues/Queue.js
+@@ -401,7 +401,7 @@ const deleteOwnedProducerScripts = Effect.fn(function* (accountId, queueId) {
+             .getScriptScriptAndVersionSetting({ accountId, scriptName })
+             .pipe(Effect.catchTag(["WorkerNotFound", "WorkerHasNoVersions"], () => Effect.undefined));
+         const tags = new Set(settings?.tags ?? []);
+-        if (!tags.has(`alchemy:stack:${stack.name}`) || !tags.has(`alchemy:stage:${stack.stage}`)) {
++        if (!tags.has(`alchemy-stack-${stack.name}`) || !tags.has(`alchemy-stage-${stack.stage}`)) {
+             continue;
+         }
+         yield* Effect.logWarning(`Cloudflare Queue delete: removing orphaned worker script ` +
+diff --git a/lib/Workers/WorkerProvider.js b/lib/Workers/WorkerProvider.js
+index df8c47c7372fa1f523df49de823ced71c357000c..e4b256d0753a113dc3b43bce554b5cdc1a746e70 100644
+--- a/lib/Workers/WorkerProvider.js
++++ b/lib/Workers/WorkerProvider.js
+@@ -1555,9 +1555,9 @@ export const LiveWorkerProvider = () => Provider.effect(Worker, Effect.gen(funct
+         return yield* Effect.forEach(desired, attachRoute, { concurrency: "unbounded" });
+     });
+     const createAlchemyWorkerTags = (id) => [
+-        `alchemy:stack:${stack.name}`,
+-        `alchemy:stage:${stack.stage}`,
+-        `alchemy:id:${id}`,
++        `alchemy-stack-${stack.name}`,
++        `alchemy-stage-${stack.stage}`,
++        `alchemy-id-${id}`,
+     ];
+     const hasAlchemyWorkerTags = (id, tags) => {
+         const actualTags = new Set(tags ?? []);
+@@ -5244,7 +5244,7 @@ function getDurableObjectBindings(bindings, workerName) {
+ const MAX_TAGS_PER_WORKER = 10;
+ const MAX_TAG_BYTES = 1024;
+ const LEGACY_DO_TAG_PREFIX = "alchemy:do:";
+-const PACKED_DO_TAG_PREFIX = "alchemy:dos:";
++const PACKED_DO_TAG_PREFIX = "alchemy-dos-";
+ class InvalidWorkerTags extends Data.TaggedError("InvalidWorkerTags") {
+ }
+ /**
+diff --git a/src/Queues/Consumer.ts b/src/Queues/Consumer.ts
+index b3d2026a73831f2f7581b5ccc3cb3cda56a05a4f..e76c7ad245c002d4d648d4635ee77f7380194a87 100644
+--- a/src/Queues/Consumer.ts
++++ b/src/Queues/Consumer.ts
+@@ -458,15 +458,15 @@ export const ConsumerProviderLive = () =>
+         if (observedTags !== undefined) {
+           const stack = yield* Stack;
+           const desiredTags = news.scriptName ? yield* scriptTags(news.scriptName) : undefined;
+-          const observedId = Array.from(observedTags).find((t) => t.startsWith("alchemy:id:"));
++          const observedId = Array.from(observedTags).find((t) => t.startsWith("alchemy-id-"));
+           staleGeneration =
+             observedId !== undefined &&
+-            observedTags.has(`alchemy:stack:${stack.name}`) &&
+-            observedTags.has(`alchemy:stage:${stack.stage}`) &&
++            observedTags.has(`alchemy-stack-${stack.name}`) &&
++            observedTags.has(`alchemy-stage-${stack.stage}`) &&
+             desiredTags !== undefined &&
+             desiredTags.has(observedId) &&
+-            desiredTags.has(`alchemy:stack:${stack.name}`) &&
+-            desiredTags.has(`alchemy:stage:${stack.stage}`);
++            desiredTags.has(`alchemy-stack-${stack.name}`) &&
++            desiredTags.has(`alchemy-stage-${stack.stage}`);
+         }
+         if (!staleGeneration) {
+           return yield* Effect.die(
+diff --git a/src/Queues/Queue.ts b/src/Queues/Queue.ts
+index 489d78f19c0145582506ccc49503a22beab7ded5..fe32565aee81b83c845c470112ddeeb8cca860f7 100644
+--- a/src/Queues/Queue.ts
++++ b/src/Queues/Queue.ts
+@@ -564,7 +564,7 @@ const deleteOwnedProducerScripts = Effect.fn(function* (accountId: string, queue
+       .getScriptScriptAndVersionSetting({ accountId, scriptName })
+       .pipe(Effect.catchTag(["WorkerNotFound", "WorkerHasNoVersions"], () => Effect.undefined));
+     const tags = new Set(settings?.tags ?? []);
+-    if (!tags.has(`alchemy:stack:${stack.name}`) || !tags.has(`alchemy:stage:${stack.stage}`)) {
++    if (!tags.has(`alchemy-stack-${stack.name}`) || !tags.has(`alchemy-stage-${stack.stage}`)) {
+       continue;
+     }
+     yield* Effect.logWarning(
+diff --git a/src/Workers/WorkerProvider.ts b/src/Workers/WorkerProvider.ts
+index 6919ec467d80e68e97ec71a56473492a7de149ef..33a5e59c752a280b85e6851aa138eed7857353a7 100644
+--- a/src/Workers/WorkerProvider.ts
++++ b/src/Workers/WorkerProvider.ts
+@@ -2135,9 +2135,9 @@ export const LiveWorkerProvider = () =>
+         });
+ 
+       const createAlchemyWorkerTags = (id: string) => [
+-        `alchemy:stack:${stack.name}`,
+-        `alchemy:stage:${stack.stage}`,
+-        `alchemy:id:${id}`,
++        `alchemy-stack-${stack.name}`,
++        `alchemy-stage-${stack.stage}`,
++        `alchemy-id-${id}`,
+       ];
+ 
+       const hasAlchemyWorkerTags = (id: string, tags: readonly string[] | undefined) => {
+@@ -6703,7 +6703,7 @@ function getDurableObjectBindings(bindings: ReadonlyArray<ResourceBinding>, work
+ const MAX_TAGS_PER_WORKER = 10;
+ const MAX_TAG_BYTES = 1024;
+ const LEGACY_DO_TAG_PREFIX = "alchemy:do:";
+-const PACKED_DO_TAG_PREFIX = "alchemy:dos:";
++const PACKED_DO_TAG_PREFIX = "alchemy-dos-";
+ 
+ class InvalidWorkerTags extends Data.TaggedError("InvalidWorkerTags")<{
+   scriptName: string;

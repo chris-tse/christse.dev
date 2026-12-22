@@ -5,5 +5,13 @@
 	"useTabs": true,
 	"semi": false,
 	"singleQuote": true,
-	"trailingComma": "all"
+	"trailingComma": "all",
+	"ignorePatterns": [
+		"dist",
+		".astro",
+		".alchemy",
+		".cloudflare",
+		"patches",
+		"bun.lock"
+	]
 }
